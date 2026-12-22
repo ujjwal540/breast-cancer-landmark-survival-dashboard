@@ -1,0 +1,5 @@
+Scenario,C_index
+All modalities,0.539262
+RNA missing,0.567408
+CNA missing,0.563736
+Both omics missing,0.591067
