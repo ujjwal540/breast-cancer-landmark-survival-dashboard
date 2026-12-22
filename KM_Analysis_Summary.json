@@ -1,0 +1,13 @@
+{
+    "landmark_month": 60,
+    "prediction_horizon_months": 60,
+    "patients": 1022,
+    "events": 151,
+    "censored": 871,
+    "KM_survival_at_60_months": 0.8333165264717175,
+    "KM_95CI_lower": 0.8071749452724867,
+    "KM_95CI_upper": 0.856234477925751,
+    "endpoint_type": "Operational cause-specific recurrence endpoint",
+    "death_handling": "Censored at death when no recurrence was recorded",
+    "external_validation": false
+}
