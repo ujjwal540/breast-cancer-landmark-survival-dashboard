@@ -1,0 +1,33 @@
+{
+    "project": "Breast cancer landmark RFS prediction",
+    "landmark_months": 60,
+    "horizon_months": 60,
+    "endpoint": "Composite RFS",
+    "research_only": true,
+    "models": {
+        "Clinical": {
+            "file": "Clinical_frozen.joblib",
+            "sha256": "b33a3178e58c70196c27daa2cb8d7a77e32098f462e162b4fe41620f2d4e48ff",
+            "input_features": 10,
+            "encoded_features": 15
+        },
+        "Clinical_RNA": {
+            "file": "Clinical_RNA_frozen.joblib",
+            "sha256": "1a707b5ecd594e4065e08cac2d70b26bd6b9e16fcda10e2a7ee92d7594ab361e",
+            "input_features": 30,
+            "encoded_features": 35
+        },
+        "Clinical_CNA": {
+            "file": "Clinical_CNA_frozen.joblib",
+            "sha256": "bc7e38c1c1567afaa1d32c63f8b64551c0fa1b598e3c2ed1e86cdc5854a5d9ee",
+            "input_features": 30,
+            "encoded_features": 35
+        },
+        "Multi_Omics": {
+            "file": "Multi_Omics_frozen.joblib",
+            "sha256": "beadb86cef316e1bf1eba493eb06061d821624fa6bf48ac095e7b1c3e41fc47c",
+            "input_features": 50,
+            "encoded_features": 55
+        }
+    }
+}

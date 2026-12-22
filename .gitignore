@@ -1,0 +1,18 @@
+
+__pycache__/
+*.pyc
+venv/
+.env
+.ipynb_checkpoints/
+.DS_Store
+
+# Patient-level data
+*.tar
+*.csv
+*.xlsx
+
+# Private model artifacts
+*.joblib
+*.pkl
+*.h5
+*.pt

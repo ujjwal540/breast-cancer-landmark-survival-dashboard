@@ -1,0 +1,8 @@
+streamlit
+pandas==2.2.3
+numpy==2.4.6
+scikit-learn==1.6.1
+lifelines==0.30.3
+joblib==1.6.0
+matplotlib
+plotly
