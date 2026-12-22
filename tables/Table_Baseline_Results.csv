@@ -1,0 +1,5 @@
+Model,Input_Features,Training_C_index
+Clinical,10,0.639363
+Clinical_RNA,30,0.715619
+Clinical_CNA,30,0.692799
+Multi_Omics,50,0.748023
