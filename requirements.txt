@@ -1,9 +1,9 @@
 streamlit
-pandas==2.2.3
-numpy==1.26.4
-scikit-learn==1.6.1
-lifelines==0.30.0
-joblib==1.4.2
+pandas
+numpy
+scikit-learn
+lifelines
+joblib
 matplotlib
 plotly
 scipy
