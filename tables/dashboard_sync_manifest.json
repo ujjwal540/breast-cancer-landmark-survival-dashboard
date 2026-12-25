@@ -1,0 +1,273 @@
+{
+  "created_utc": "2026-12-25T07:20:06.180590+00:00",
+  "repository": "https://github.com/ujjwal540/breast-cancer-landmark-survival-dashboard.git",
+  "branch": "main",
+  "base_commit": "4bc0832029eab934af4d8bd8bef5eb4ff6bac1ae",
+  "source_dashboard": "/content/drive/MyDrive/projectv2/breast_cancer_research_web",
+  "source_final_audit": "/content/drive/MyDrive/projectv2/phase_D_final_audit",
+  "operation": "full_dashboard_repository_sync",
+  "model_training_performed": false,
+  "cohort_regeneration_performed": false,
+  "files": [
+    {
+      "source": "/content/drive/MyDrive/projectv2/breast_cancer_research_web/app.py",
+      "destination": "app.py",
+      "state": "UPDATED",
+      "sha256": "48d2599177f35402ee1b456efc240cfd7e6e77e51c0a2e85e9e4c7a4c2583114"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/breast_cancer_research_web/requirements.txt",
+      "destination": "requirements.txt",
+      "state": "UPDATED",
+      "sha256": "c0385058fc73d7d6ea6b04496ea04ca3cfc2fc626f378191084c43c16dea1d00"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/breast_cancer_research_web/.gitignore",
+      "destination": ".gitignore",
+      "state": "UNCHANGED",
+      "sha256": "126aa2788ad400664b9b19b70b5df97fe68796a511aace01b59867a760c1f74e"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/01_endpoint_audit.csv",
+      "destination": "results/01_endpoint_audit.csv",
+      "state": "UPDATED",
+      "sha256": "ba5f199ee51fd5845458754c316694c39e3f28c96c1b2078fc86b670aee6dd9c"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/01_endpoint_audit.csv",
+      "destination": "tables/01_endpoint_audit.csv",
+      "state": "UPDATED",
+      "sha256": "ba5f199ee51fd5845458754c316694c39e3f28c96c1b2078fc86b670aee6dd9c"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/02_leakage_audit.csv",
+      "destination": "results/02_leakage_audit.csv",
+      "state": "UPDATED",
+      "sha256": "a8c9bee0721f09195b450bf0a83460af48d124f2045612a8e5fe6962e8e8e0c0"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/02_leakage_audit.csv",
+      "destination": "tables/02_leakage_audit.csv",
+      "state": "UPDATED",
+      "sha256": "a8c9bee0721f09195b450bf0a83460af48d124f2045612a8e5fe6962e8e8e0c0"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/03_reproducibility.csv",
+      "destination": "results/03_reproducibility.csv",
+      "state": "UPDATED",
+      "sha256": "35dd5964f12ba91001535e6c4677669dc43ed173506135f17545058517f7cbf7"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/03_reproducibility.csv",
+      "destination": "tables/03_reproducibility.csv",
+      "state": "UPDATED",
+      "sha256": "35dd5964f12ba91001535e6c4677669dc43ed173506135f17545058517f7cbf7"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/04_survival_probabilities.csv",
+      "destination": "results/04_survival_probabilities.csv",
+      "state": "UPDATED",
+      "sha256": "96c1bad0d7fe7a75bc72551d35cc37d6b000280e505063fd07e561f0e7a39b0b"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/04_survival_probabilities.csv",
+      "destination": "tables/04_survival_probabilities.csv",
+      "state": "UPDATED",
+      "sha256": "96c1bad0d7fe7a75bc72551d35cc37d6b000280e505063fd07e561f0e7a39b0b"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/05_calibration.csv",
+      "destination": "results/05_calibration.csv",
+      "state": "UPDATED",
+      "sha256": "f19dbb06fdd453c03e9bbe4178050cad8abf7f5f1d12abf58d9ae3a96f32e04d"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/05_calibration.csv",
+      "destination": "tables/05_calibration.csv",
+      "state": "UPDATED",
+      "sha256": "f19dbb06fdd453c03e9bbe4178050cad8abf7f5f1d12abf58d9ae3a96f32e04d"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/06_calibration_uncertainty.csv",
+      "destination": "results/06_calibration_uncertainty.csv",
+      "state": "UPDATED",
+      "sha256": "ef18bed6b238989130ce18bd177b2ff5916303dd065228e153349c8c30f0444e"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/06_calibration_uncertainty.csv",
+      "destination": "tables/06_calibration_uncertainty.csv",
+      "state": "UPDATED",
+      "sha256": "ef18bed6b238989130ce18bd177b2ff5916303dd065228e153349c8c30f0444e"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/Coefficients_Clinical.csv",
+      "destination": "results/Coefficients_Clinical.csv",
+      "state": "UPDATED",
+      "sha256": "6293eff825cc9a42b634f5ec75a8888316efd721d99e3b1c8dc659b015816d8c"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/Coefficients_Clinical.csv",
+      "destination": "tables/Coefficients_Clinical.csv",
+      "state": "UPDATED",
+      "sha256": "6293eff825cc9a42b634f5ec75a8888316efd721d99e3b1c8dc659b015816d8c"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/Coefficients_Clinical_RNA.csv",
+      "destination": "results/Coefficients_Clinical_RNA.csv",
+      "state": "UPDATED",
+      "sha256": "ebca748e6ec342ed6c516cb630c21456ca3091b98797287acb6f561142ec4455"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/Coefficients_Clinical_RNA.csv",
+      "destination": "tables/Coefficients_Clinical_RNA.csv",
+      "state": "UPDATED",
+      "sha256": "ebca748e6ec342ed6c516cb630c21456ca3091b98797287acb6f561142ec4455"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/Coefficients_Clinical_CNA.csv",
+      "destination": "results/Coefficients_Clinical_CNA.csv",
+      "state": "UPDATED",
+      "sha256": "41e84d7f0e02f97e33cfeea60de81645d99461dc0a2848f63a04ff4b53b46847"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/Coefficients_Clinical_CNA.csv",
+      "destination": "tables/Coefficients_Clinical_CNA.csv",
+      "state": "UPDATED",
+      "sha256": "41e84d7f0e02f97e33cfeea60de81645d99461dc0a2848f63a04ff4b53b46847"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/Coefficients_Multi_Omics.csv",
+      "destination": "results/Coefficients_Multi_Omics.csv",
+      "state": "UPDATED",
+      "sha256": "e03546d080969ef032a244e158c01d4dd4fcf2d5030f501857b78e022edb20d1"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/Coefficients_Multi_Omics.csv",
+      "destination": "tables/Coefficients_Multi_Omics.csv",
+      "state": "UPDATED",
+      "sha256": "e03546d080969ef032a244e158c01d4dd4fcf2d5030f501857b78e022edb20d1"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/Table_Final_Model_Performance.csv",
+      "destination": "results/Table_Final_Model_Performance.csv",
+      "state": "UPDATED",
+      "sha256": "f32282446b98e51068a9b2ea53f929de4c46952b55984af395ba1871ca712072"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/Table_Final_Model_Performance.csv",
+      "destination": "tables/Table_Final_Model_Performance.csv",
+      "state": "UPDATED",
+      "sha256": "f32282446b98e51068a9b2ea53f929de4c46952b55984af395ba1871ca712072"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/Table_Paired_Comparisons.csv",
+      "destination": "results/Table_Paired_Comparisons.csv",
+      "state": "UPDATED",
+      "sha256": "4050242235c8ae4956b66a6fdadddd7f2d73ee9da2fd4a2c3a27a4af58f3cd3c"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/Table_Paired_Comparisons.csv",
+      "destination": "tables/Table_Paired_Comparisons.csv",
+      "state": "UPDATED",
+      "sha256": "4050242235c8ae4956b66a6fdadddd7f2d73ee9da2fd4a2c3a27a4af58f3cd3c"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/Table_Final_Model_Performance.csv",
+      "destination": "Table_Final_Model_Performance.csv",
+      "state": "UPDATED",
+      "sha256": "f32282446b98e51068a9b2ea53f929de4c46952b55984af395ba1871ca712072"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/models/Clinical_frozen.joblib",
+      "destination": "models/Clinical_frozen.joblib",
+      "state": "UPDATED",
+      "sha256": "b33a3178e58c70196c27daa2cb8d7a77e32098f462e162b4fe41620f2d4e48ff"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/models/Clinical_RNA_frozen.joblib",
+      "destination": "models/Clinical_RNA_frozen.joblib",
+      "state": "UPDATED",
+      "sha256": "1a707b5ecd594e4065e08cac2d70b26bd6b9e16fcda10e2a7ee92d7594ab361e"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/models/Clinical_CNA_frozen.joblib",
+      "destination": "models/Clinical_CNA_frozen.joblib",
+      "state": "UPDATED",
+      "sha256": "bc7e38c1c1567afaa1d32c63f8b64551c0fa1b598e3c2ed1e86cdc5854a5d9ee"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/models/Multi_Omics_frozen.joblib",
+      "destination": "models/Multi_Omics_frozen.joblib",
+      "state": "UPDATED",
+      "sha256": "beadb86cef316e1bf1eba493eb06061d821624fa6bf48ac095e7b1c3e41fc47c"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/models/manifest.json",
+      "destination": "models/manifest.json",
+      "state": "UNCHANGED",
+      "sha256": "c8ba96e84bf7a823a966c2c9936aa273baa653ecd5a464f3bca0415724ac5b79"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/figures/Figure_Calibration.png",
+      "destination": "figures/Figure_Calibration.png",
+      "state": "UNCHANGED",
+      "sha256": "6b417a03b98fe5fb23027afdc2e0b252584240d36d19db205e356be7ce239ec7"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/figures/Figure_Calibration.pdf",
+      "destination": "figures/Figure_Calibration.pdf",
+      "state": "UNCHANGED",
+      "sha256": "bc0417d2157d87bcc1f4516f888b85c9ac46332ef1835667042ee94301b2cd31"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/figures/Figure_Cox_Coefficients.png",
+      "destination": "figures/Figure_Cox_Coefficients.png",
+      "state": "UNCHANGED",
+      "sha256": "120a466e0005dfea7a16dc074a11af217debcd1649956d731a2bb7e66eb7077a"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/figures/Figure_Cox_Coefficients.pdf",
+      "destination": "figures/Figure_Cox_Coefficients.pdf",
+      "state": "UNCHANGED",
+      "sha256": "0b5251825d5dece93dc4f25995f7027a07baf45e1d0718121e0d3dbf46592e66"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/breast_cancer_research_web/research_architecture/METABRIC_Architecture.png",
+      "destination": "research_architecture/METABRIC_Architecture.png",
+      "state": "UPDATED",
+      "sha256": "34af4b2e4864800c717cf0d83c6f8706419c6f04743a58fb431b933e98d3cb82"
+    },
+    {
+      "source": "/content/drive/MyDrive/projectv2/breast_cancer_research_web/research_architecture/METABRIC_Architecture.svg",
+      "destination": "research_architecture/METABRIC_Architecture.svg",
+      "state": "UPDATED",
+      "sha256": "48e6807bab98e574e590c20395a78f6e75743489baeb3302192607bfd60c7a1f"
+    }
+  ],
+  "model_hash_checks": [
+    {
+      "model": "Clinical",
+      "passed": true,
+      "sha256": "b33a3178e58c70196c27daa2cb8d7a77e32098f462e162b4fe41620f2d4e48ff"
+    },
+    {
+      "model": "Clinical_RNA",
+      "passed": true,
+      "sha256": "1a707b5ecd594e4065e08cac2d70b26bd6b9e16fcda10e2a7ee92d7594ab361e"
+    },
+    {
+      "model": "Clinical_CNA",
+      "passed": true,
+      "sha256": "bc7e38c1c1567afaa1d32c63f8b64551c0fa1b598e3c2ed1e86cdc5854a5d9ee"
+    },
+    {
+      "model": "Multi_Omics",
+      "passed": true,
+      "sha256": "beadb86cef316e1bf1eba493eb06061d821624fa6bf48ac095e7b1c3e41fc47c"
+    }
+  ],
+  "endpoint_audit": {
+    "patients": 1022,
+    "events": 151
+  }
+}

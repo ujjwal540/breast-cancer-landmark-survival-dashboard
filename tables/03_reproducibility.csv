@@ -1,0 +1,5 @@
+Model,Maximum_difference,Reproducible
+Clinical,0.0,True
+Clinical_RNA,0.0,True
+Clinical_CNA,0.0,True
+Multi_Omics,0.0,True

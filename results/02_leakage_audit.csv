@@ -1,0 +1,5 @@
+Model,Input_features,Forbidden_features,Patient_overlap,Status
+Clinical,10,0,0,PASS
+Clinical_RNA,30,0,0,PASS
+Clinical_CNA,30,0,0,PASS
+Multi_Omics,50,0,0,PASS
