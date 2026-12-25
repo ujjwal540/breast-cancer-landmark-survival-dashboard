@@ -6,3 +6,4 @@ lifelines==0.30.3
 joblib==1.6.0
 matplotlib
 plotly
+plotly>=5.18.0,<7.0.0
