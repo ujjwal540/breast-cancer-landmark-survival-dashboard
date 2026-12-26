@@ -300,6 +300,18 @@ def show_research_architecture():
     )
 
 
+def style_publication_plot(fig):
+    fig.update_layout(
+        template="plotly_white",
+        paper_bgcolor="#FFFFFF",
+        plot_bgcolor="#FFFFFF",
+        font=dict(color="#222222"),
+    )
+    fig.update_xaxes(gridcolor="#E5E7EB", zerolinecolor="#9CA3AF")
+    fig.update_yaxes(gridcolor="#E5E7EB", zerolinecolor="#9CA3AF")
+    return fig
+
+
 st.set_page_config(
     page_title="Breast Cancer Research Dashboard",
     page_icon="🔬",
@@ -410,7 +422,7 @@ elif page == "Model Comparison":
         labels={"Test C-index": "Test C-index"},
     )
     fig.update_xaxes(range=[0, 1])
-    st.plotly_chart(fig, width="stretch")
+    st.plotly_chart(style_publication_plot(fig), width="stretch")
 
     st.subheader("Cross-validation comparison")
     st.dataframe(
@@ -506,7 +518,7 @@ elif page == "Calibration Analysis":
                 )
                 fig.update_xaxes(range=[0, 1])
                 fig.update_yaxes(range=[0, 1])
-                st.plotly_chart(fig, width="stretch")
+                st.plotly_chart(style_publication_plot(fig), width="stretch")
     else:
         st.info(
             "The 48-month summary is loaded from calibration_results.csv. "
@@ -532,7 +544,7 @@ elif page == "Missing-Modality Analysis":
         labels={"C-index": "C-index"},
     )
     fig.update_yaxes(range=[0, 1])
-    st.plotly_chart(fig, width="stretch")
+    st.plotly_chart(style_publication_plot(fig), width="stretch")
 
     st.info(
         "All three paired-difference confidence intervals include zero. "
@@ -621,7 +633,7 @@ elif page == "Explainability":
         title=f"Top Cox coefficients by absolute magnitude - {model}",
         labels={"coef": "Cox coefficient"},
     )
-    st.plotly_chart(fig, width="stretch")
+    st.plotly_chart(style_publication_plot(fig), width="stretch")
     st.dataframe(coefficients, width="stretch", hide_index=True)
     st.caption(
         "Coefficients describe fitted associations; they are not causal effects "
