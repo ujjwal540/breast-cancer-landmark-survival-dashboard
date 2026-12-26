@@ -1,0 +1,21 @@
+{
+    "research_title": "Explainable and Uncertainty-Aware Multi-Omics Machine Learning for Late Distant Recurrence Prediction in HR-Positive/HER2-Negative Breast Cancer: A Landmark Survival Analysis",
+    "landmark_months": 60,
+    "modalities": [
+        "Clinical",
+        "RNA expression",
+        "CNA"
+    ],
+    "model_configurations": [
+        "Clinical",
+        "Clinical_RNA",
+        "Clinical_CNA",
+        "Multi_Omics"
+    ],
+    "planned_models": [
+        "Penalized Cox",
+        "Random Survival Forest"
+    ],
+    "export_date": "2026-12-22T15:29:51.112858",
+    "note": "Endpoint definition and model implementation must be verified before manuscript submission."
+}
