@@ -5,6 +5,7 @@ Research visualization dashboard for the METABRIC 60-month landmark study compar
 ## Dashboard
 
 The Streamlit application is `app.py`. It presents the verified manuscript results supplied for the dashboard synchronization and loads existing cohort, survival, and coefficient outputs from the repository. It does not train models, regenerate data, or recalculate research metrics.
+The app uses a light Streamlit theme and a coordinated, color-blind-friendly palette for its result charts.
 
 Live dashboard: https://breast-cancer-landmark-survival-dashboard-hwfhyw8nem9hhbnxzwvi.streamlit.app/
 
@@ -16,6 +17,8 @@ Live dashboard: https://breast-cancer-landmark-survival-dashboard-hwfhyw8nem9hhb
 - Four verified missing-modality scenarios with the paired-difference interpretation
 - Existing Kaplan-Meier survival outputs
 - Model-specific Cox coefficient tables and plots
+- A consistent color-blind-friendly visual style across result charts
+- Publication figure exports (600-DPI PNG, vector PDF, and SVG)
 - Research visualization gallery that excludes conflicting legacy plots
 
 The primary model comparison, cross-validation, calibration summary, test cohort, and missing-modality results are loaded from the synchronized CSV files in `results/`. These files contain the verified manuscript values supplied for this synchronization. In particular, Clinical + CNA is the highest-performing model by test C-index; Multi-Omics is not. Historical CSVs in `results/` and `tables/` are preserved but are not interchangeable with those final values and are not displayed as the primary comparison. The separate `performance.csv` values are not the final held-out test C-index comparison.
@@ -26,19 +29,49 @@ The repository now includes `Table_1_model_performance.csv`, `03_recomputed_perf
 
 The legacy C-index, missing-modality, and 36-month calibration figures are intentionally excluded from the current result views because they conflict with, or do not represent, the verified manuscript outputs. Existing survival and coefficient outputs are shown only in their respective sections.
 
+## Publication figures
+
+Dashboard charts retain interactive Plotly behavior. The figure gallery provides
+companion static exports generated from the same verified CSV sources:
+
+- PNG at 600 DPI
+- Vector PDF and SVG
+- Single-column figures use a 3.5-inch width; comparison figures use a
+  7.2-inch, double-column width.
+- Calibration uses the five observed points in each model CSV, arranged as a
+  2x2 panel. The focused axes show the observed range; no calibration values or
+  uncertainty intervals are inferred.
+
+Regenerate these exports after updating the synchronized source tables:
+
+```bash
+python scripts/export_publication_figures.py
+```
+
+The script writes the current CSV-driven figures to `publication_figures/`.
+The existing Kaplan-Meier PNG and research-architecture SVG remain source
+assets and are not recreated because their original plotting code/data are not
+available. Legacy static plots are preserved in the repository but excluded
+from the current dashboard gallery when their values conflict with verified
+results.
+
 ## Repository structure
 
 ```text
 .
 ├── app.py
+├── dashboard_visualizations.py
 ├── requirements.txt
 ├── README.md
 ├── figures/
+├── publication_figures/  # Reproducible 600-DPI PNG and vector exports
 ├── research_architecture/
 ├── models/
 │   ├── manifest.json
 │   └── *_frozen.joblib
 ├── results/       # Synchronized manuscript tables and existing research outputs
+├── scripts/
+│   └── export_publication_figures.py
 ├── tables/        # Existing supplementary and legacy result tables
 ├── KM_Analysis_Summary.json
 ├── KM_Number_At_Risk.csv

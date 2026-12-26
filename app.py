@@ -2,8 +2,21 @@ import json
 from pathlib import Path
 
 import pandas as pd
-import plotly.express as px
 import streamlit as st
+
+from dashboard_visualizations import (
+    CALIBRATION_FILES,
+    COEFFICIENT_FILES,
+    PUBLICATION_DIR,
+    build_at_risk_chart,
+    build_calibration_chart,
+    build_coefficient_chart,
+    build_cohort_chart,
+    build_cross_validation_chart,
+    build_export_archive,
+    build_missing_modality_chart,
+    build_performance_chart,
+)
 
 
 ROOT = Path(__file__).parent
@@ -21,10 +34,7 @@ MODEL_LABELS = {code: label for label, code in MODEL_CODES.items()}
 MODEL_ORDER = list(MODEL_CODES)
 
 CALIBRATION_CURVE_FILES = [
-    ("Clinical", "M1_Clinical_calibration.csv"),
-    ("Clinical + RNA", "M2_Clinical_RNA_calibration.csv"),
-    ("Clinical + CNA", "M3_Clinical_CNA_calibration.csv"),
-    ("Multi-Omics", "M4_Multimodal_calibration.csv"),
+    *CALIBRATION_FILES,
 ]
 
 
@@ -237,14 +247,17 @@ def load_dashboard_results():
         st.error("missing_modality_results.csv contains invalid numeric values.")
         st.stop()
 
-    cv_results = performance[["model", "cv_mean", "cv_sd"]].rename(
-        columns={"model": "Model", "cv_mean": "CV mean", "cv_sd": "CV SD"}
+    cv_results = performance[["Model", "cv_mean", "cv_sd"]].rename(
+        columns={"cv_mean": "CV mean", "cv_sd": "CV SD"}
     )
     calibration_summary = calibration_48[
         ["model", "ipcw_brier", "mean_predicted_survival"]
+    ].copy()
+    calibration_summary["Model"] = calibration_summary["model"].map(MODEL_LABELS)
+    calibration_summary = calibration_summary[
+        ["Model", "ipcw_brier", "mean_predicted_survival"]
     ].rename(
         columns={
-            "model": "Model",
             "ipcw_brier": "IPCW Brier score",
             "mean_predicted_survival": "Mean predicted survival",
         }
@@ -293,23 +306,17 @@ def show_research_architecture():
     if not path.is_file():
         st.warning(f"Figure is not available: {path.relative_to(ROOT)}")
         return
+    svg = path.read_text(encoding="utf-8")
+    svg = svg.replace(
+        "<svg ",
+        '<svg style="width:100%;height:auto;max-width:100%" ',
+        1,
+    )
     st.components.v1.html(
-        path.read_text(encoding="utf-8"),
-        height=850,
-        scrolling=True,
+        svg,
+        height=1120,
+        scrolling=False,
     )
-
-
-def style_publication_plot(fig):
-    fig.update_layout(
-        template="plotly_white",
-        paper_bgcolor="#FFFFFF",
-        plot_bgcolor="#FFFFFF",
-        font=dict(color="#222222"),
-    )
-    fig.update_xaxes(gridcolor="#E5E7EB", zerolinecolor="#9CA3AF")
-    fig.update_yaxes(gridcolor="#E5E7EB", zerolinecolor="#9CA3AF")
-    return fig
 
 
 st.set_page_config(
@@ -373,6 +380,7 @@ if page == "Research Overview":
         },
     )
     st.dataframe(endpoint_audit, width="stretch")
+    st.plotly_chart(build_cohort_chart(endpoint_audit), width="stretch")
 
     st.subheader("Research Architecture")
     show_research_architecture()
@@ -403,26 +411,9 @@ elif page == "Model Comparison":
         hide_index=True,
     )
 
-    chart_data = PERFORMANCE_RESULTS.copy()
-    chart_data["CI upper error"] = (
-        chart_data["CI upper"] - chart_data["Test C-index"]
+    st.plotly_chart(
+        build_performance_chart(PERFORMANCE_RESULTS), width="stretch"
     )
-    chart_data["CI lower error"] = (
-        chart_data["Test C-index"] - chart_data["CI lower"]
-    )
-    fig = px.bar(
-        chart_data,
-        x="Test C-index",
-        y="Model",
-        orientation="h",
-        error_x="CI upper error",
-        error_x_minus="CI lower error",
-        category_orders={"Model": list(MODEL_CODES)},
-        title="Verified held-out test C-index with 95% confidence intervals",
-        labels={"Test C-index": "Test C-index"},
-    )
-    fig.update_xaxes(range=[0, 1])
-    st.plotly_chart(style_publication_plot(fig), width="stretch")
 
     st.subheader("Cross-validation comparison")
     st.dataframe(
@@ -430,6 +421,8 @@ elif page == "Model Comparison":
         width="stretch",
         hide_index=True,
     )
+    st.caption("Error bars show the cross-validation mean ± 1 SD, not a confidence interval.")
+    st.plotly_chart(build_cross_validation_chart(CV_RESULTS), width="stretch")
     st.info(
         "Historical performance tables remain in the repository but are not "
         "presented as current manuscript results. The separate performance.csv "
@@ -489,36 +482,12 @@ elif page == "Calibration Analysis":
             + ". No points are approximated or generated."
         )
     if available_curves:
-        chart_columns = st.columns(2)
-        for index, (model, curve) in enumerate(available_curves):
-            with chart_columns[index % 2]:
-                curve = curve.assign(
-                    predicted=pd.to_numeric(curve["predicted"]),
-                    observed_ipcw=pd.to_numeric(curve["observed_ipcw"]),
-                ).sort_values("predicted")
-                fig = px.line(
-                    curve,
-                    x="predicted",
-                    y="observed_ipcw",
-                    markers=True,
-                    hover_data=["n"],
-                    title=f"{model} - 48-month calibration",
-                    labels={
-                        "predicted": "Mean predicted survival",
-                        "observed_ipcw": "Observed survival (IPCW)",
-                    },
-                )
-                fig.add_shape(
-                    type="line",
-                    x0=0,
-                    y0=0,
-                    x1=1,
-                    y1=1,
-                    line=dict(dash="dash"),
-                )
-                fig.update_xaxes(range=[0, 1])
-                fig.update_yaxes(range=[0, 1])
-                st.plotly_chart(style_publication_plot(fig), width="stretch")
+        st.caption(
+            "Solid curves connect the five measured bins (n = 41 per bin); "
+            "dashed diagonals indicate ideal calibration. Axes are focused on "
+            "the observed survival range for readability."
+        )
+        st.plotly_chart(build_calibration_chart(available_curves), width="stretch")
     else:
         st.info(
             "The 48-month summary is loaded from calibration_results.csv. "
@@ -536,15 +505,10 @@ elif page == "Missing-Modality Analysis":
         hide_index=True,
     )
 
-    fig = px.bar(
-        MISSING_MODALITY_RESULTS,
-        x="Scenario",
-        y="C-index",
-        title="Verified missing-modality scenarios",
-        labels={"C-index": "C-index"},
+    st.plotly_chart(
+        build_missing_modality_chart(MISSING_MODALITY_RESULTS),
+        width="stretch",
     )
-    fig.update_yaxes(range=[0, 1])
-    st.plotly_chart(style_publication_plot(fig), width="stretch")
 
     st.info(
         "All three paired-difference confidence intervals include zero. "
@@ -604,6 +568,7 @@ elif page == "Survival Analysis":
         directory=ROOT,
     )
     st.dataframe(number_at_risk, width="stretch", hide_index=True)
+    st.plotly_chart(build_at_risk_chart(number_at_risk), width="stretch")
 
 elif page == "Explainability":
     st.header("Explainability")
@@ -612,28 +577,18 @@ elif page == "Explainability":
         "No SHAP values or feature-importance outputs are inferred."
     )
     model = st.selectbox("Select model", list(MODEL_CODES))
-    model_file_code = {
-        "Clinical": "Clinical",
-        "Clinical + RNA": "Clinical_RNA",
-        "Clinical + CNA": "Clinical_CNA",
-        "Multi-Omics": "Multi_Omics",
-    }[model]
     coefficients = load_csv(
-        f"Coefficients_{model_file_code}.csv",
+        COEFFICIENT_FILES[model],
         {"Feature", "coef", "Absolute_Coefficient"},
     )
-    top_coefficients = coefficients.sort_values(
-        "Absolute_Coefficient", ascending=False
-    ).head(15)
-    fig = px.bar(
-        top_coefficients.sort_values("coef"),
-        x="coef",
-        y="Feature",
-        orientation="h",
-        title=f"Top Cox coefficients by absolute magnitude - {model}",
-        labels={"coef": "Cox coefficient"},
+    st.caption(
+        "Positive coefficients are shown in orange and negative coefficients "
+        "in blue. Bar lengths show fitted Cox coefficients, not causal effects."
     )
-    st.plotly_chart(style_publication_plot(fig), width="stretch")
+    st.plotly_chart(
+        build_coefficient_chart(coefficients, model),
+        width="stretch",
+    )
     st.dataframe(coefficients, width="stretch", hide_index=True)
     st.caption(
         "Coefficients describe fitted associations; they are not causal effects "
@@ -643,24 +598,74 @@ elif page == "Explainability":
 elif page == "Research Visualization Platform":
     st.header("Research Visualization Platform")
     st.write(
-        "This gallery includes existing architecture, survival, and coefficient "
-        "figures with corresponding outputs available in the repository. "
-        "Legacy performance, modality, and 36-month calibration plots that "
-        "conflict with or do not represent the verified manuscript results are "
-        "intentionally excluded."
+        "Current result figures are built from the synchronized manuscript "
+        "tables and calibration-bin CSVs. Legacy performance, missing-modality, "
+        "and 36-month calibration images are intentionally excluded because "
+        "they do not represent the verified results shown above."
     )
+
+    st.subheader("Publication-ready figures")
+    st.caption(
+        "CSV-driven figures are exported as 600-DPI PNG plus vector PDF and SVG. "
+        "The architecture remains its original SVG; the verified Kaplan–Meier "
+        "image remains its original 300-DPI PNG. Neither source figure is "
+        "reconstructed from unavailable analysis code."
+    )
+    export_columns = st.columns(3)
+    for column, extension, label, mime_type in zip(
+        export_columns,
+        ("png", "pdf", "svg"),
+        ("600-DPI PNG bundle", "Vector PDF bundle", "Vector SVG bundle"),
+        ("application/zip", "application/zip", "application/zip"),
+    ):
+        try:
+            archive = build_export_archive(extension, ROOT)
+        except (FileNotFoundError, ValueError) as error:
+            column.error(str(error))
+        else:
+            column.download_button(
+                label,
+                data=archive,
+                file_name=f"publication_figures_{extension}.zip",
+                mime=mime_type,
+                use_container_width=True,
+            )
+
+    km_path = FIGURES / "landmark_KM_curve.png"
+    if km_path.is_file():
+        st.download_button(
+            "Download existing Kaplan–Meier figure (300-DPI PNG)",
+            data=km_path.read_bytes(),
+            file_name=km_path.name,
+            mime="image/png",
+        )
 
     st.subheader("Research architecture")
     show_research_architecture()
+    architecture_path = ROOT / "research_architecture" / "METABRIC_Architecture.svg"
+    if architecture_path.is_file():
+        st.download_button(
+            "Download research architecture (original SVG)",
+            data=architecture_path.read_bytes(),
+            file_name=architecture_path.name,
+            mime="image/svg+xml",
+        )
 
-    st.subheader("Survival analysis")
+    st.subheader("Current CSV-driven figure gallery")
+    gallery_files = sorted(PUBLICATION_DIR.glob("*.png"))
+    if not gallery_files:
+        st.info("Run the publication-figure export script to create the gallery.")
+    for start in range(0, len(gallery_files), 2):
+        gallery_columns = st.columns(2)
+        for column, path in zip(gallery_columns, gallery_files[start : start + 2]):
+            column.image(
+                str(path),
+                caption=path.stem.replace("_", " ").title(),
+                width="stretch",
+            )
+
+    st.subheader("Existing verified survival figure")
     show_image(
         FIGURES / "landmark_KM_curve.png",
-        "Existing landmark Kaplan-Meier figure",
-    )
-
-    st.subheader("Cox coefficient analysis")
-    show_image(
-        FIGURES / "Figure_Cox_Coefficients.png",
-        "Existing Cox coefficient figure; see model-specific coefficient tables",
+        "Existing landmark Kaplan–Meier figure (source image, 300 DPI)",
     )

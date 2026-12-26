@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="247.6925pt" height="286.705063pt" viewBox="0 0 247.6925 286.705063" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>explainability clinical rna</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>explainability clinical rna</dc:title>
+    <dc:date>2026-12-26T23:55:07.628443</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Breast Cancer Landmark RFS Research Dashboard</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 286.705063
+L 247.6925 286.705063
+L 247.6925 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 126.8825 252.55225
+L 240.4925 252.55225
+L 240.4925 33.99625
+L 126.8825 33.99625
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 145.028713 252.55225
+L 145.028713 33.99625
+" clip-path="url(#p249ae1180d)" style="fill: none; stroke: #e5e7eb; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="mbb9aa9ad36" d="M 0 0
+L 0 3
+" style="stroke: #6b7280; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mbb9aa9ad36" x="145.028713" y="252.55225" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #1f2937" x="145.028713" y="265.131" transform="rotate(-0 145.028713 265.131)">−0.5</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 183.6875 252.55225
+L 183.6875 33.99625
+" clip-path="url(#p249ae1180d)" style="fill: none; stroke: #e5e7eb; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mbb9aa9ad36" x="183.6875" y="252.55225" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #1f2937" x="183.6875" y="265.131" transform="rotate(-0 183.6875 265.131)">0.0</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 222.346287 252.55225
+L 222.346287 33.99625
+" clip-path="url(#p249ae1180d)" style="fill: none; stroke: #e5e7eb; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mbb9aa9ad36" x="222.346287" y="252.55225" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #1f2937" x="222.346287" y="265.131" transform="rotate(-0 222.346287 265.131)">0.5</text>
+     </g>
+    </g>
+    <g id="text_4">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #1f2937" x="183.6875" y="277.633344" transform="rotate(-0 183.6875 277.633344)">Cox coefficient</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_7">
+      <defs>
+       <path id="md139a5e784" d="M 0 0
+L -3 0
+" style="stroke: #6b7280; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#md139a5e784" x="126.8825" y="237.758687" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1f2937" x="120.3825" y="240.798062" transform="rotate(-0 120.3825 240.798062)">Histology: Tubular/cribriform</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#md139a5e784" x="126.8825" y="224.26091" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1f2937" x="120.3825" y="227.300285" transform="rotate(-0 120.3825 227.300285)">Histology: Other</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#md139a5e784" x="126.8825" y="210.763133" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1f2937" x="120.3825" y="213.802508" transform="rotate(-0 120.3825 213.802508)">Histology: Metaplastic</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#md139a5e784" x="126.8825" y="197.265357" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1f2937" x="120.3825" y="200.304732" transform="rotate(-0 120.3825 200.304732)">Histology: Lobular</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#md139a5e784" x="126.8825" y="183.76758" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1f2937" x="120.3825" y="186.806955" transform="rotate(-0 120.3825 186.806955)">RNA ESR1</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#md139a5e784" x="126.8825" y="170.269803" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1f2937" x="120.3825" y="173.309178" transform="rotate(-0 120.3825 173.309178)">RNA RB1</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#md139a5e784" x="126.8825" y="156.772027" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1f2937" x="120.3825" y="159.811402" transform="rotate(-0 120.3825 159.811402)">RNA PGR</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#md139a5e784" x="126.8825" y="143.27425" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1f2937" x="120.3825" y="146.313625" transform="rotate(-0 120.3825 146.313625)">Menopause: pre</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#md139a5e784" x="126.8825" y="129.776473" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1f2937" x="120.3825" y="132.815848" transform="rotate(-0 120.3825 132.815848)">Histology: Mucinous</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#md139a5e784" x="126.8825" y="116.278697" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1f2937" x="120.3825" y="119.318072" transform="rotate(-0 120.3825 119.318072)">Tumor size</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#md139a5e784" x="126.8825" y="102.78092" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1f2937" x="120.3825" y="105.820295" transform="rotate(-0 120.3825 105.820295)">Age at diagnosis</text>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#md139a5e784" x="126.8825" y="89.283143" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1f2937" x="120.3825" y="92.322518" transform="rotate(-0 120.3825 92.322518)">Tumor stage</text>
+     </g>
+    </g>
+    <g id="ytick_13">
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#md139a5e784" x="126.8825" y="75.785367" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1f2937" x="120.3825" y="78.824742" transform="rotate(-0 120.3825 78.824742)">Positive lymph nodes</text>
+     </g>
+    </g>
+    <g id="ytick_14">
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#md139a5e784" x="126.8825" y="62.28759" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_18">
+      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1f2937" x="120.3825" y="65.326965" transform="rotate(-0 120.3825 65.326965)">RNA MKI67</text>
+     </g>
+    </g>
+    <g id="ytick_15">
+     <g id="line2d_21">
+      <g>
+       <use xlink:href="#md139a5e784" x="126.8825" y="48.789813" style="fill: #6b7280; stroke: #6b7280; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1f2937" x="120.3825" y="51.829188" transform="rotate(-0 120.3825 51.829188)">ER status: positive</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 183.6875 242.617886
+L 135.547669 242.617886
+L 135.547669 232.899487
+L 183.6875 232.899487
+z
+" clip-path="url(#p249ae1180d)" style="fill: #0072b2"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 183.6875 229.12011
+L 136.551516 229.12011
+L 136.551516 219.40171
+L 183.6875 219.40171
+z
+" clip-path="url(#p249ae1180d)" style="fill: #0072b2"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 183.6875 215.622333
+L 147.868636 215.622333
+L 147.868636 205.903934
+L 183.6875 205.903934
+z
+" clip-path="url(#p249ae1180d)" style="fill: #0072b2"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 183.6875 202.124556
+L 161.488115 202.124556
+L 161.488115 192.406157
+L 183.6875 192.406157
+z
+" clip-path="url(#p249ae1180d)" style="fill: #0072b2"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 183.6875 188.62678
+L 172.841326 188.62678
+L 172.841326 178.90838
+L 183.6875 178.90838
+z
+" clip-path="url(#p249ae1180d)" style="fill: #0072b2"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 183.6875 175.129003
+L 174.288403 175.129003
+L 174.288403 165.410604
+L 183.6875 165.410604
+z
+" clip-path="url(#p249ae1180d)" style="fill: #0072b2"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 183.6875 161.631226
+L 175.389957 161.631226
+L 175.389957 151.912827
+L 183.6875 151.912827
+z
+" clip-path="url(#p249ae1180d)" style="fill: #0072b2"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 183.6875 148.13345
+L 191.374528 148.13345
+L 191.374528 138.41505
+L 183.6875 138.41505
+z
+" clip-path="url(#p249ae1180d)" style="fill: #d55e00"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 183.6875 134.635673
+L 191.983912 134.635673
+L 191.983912 124.917274
+L 183.6875 124.917274
+z
+" clip-path="url(#p249ae1180d)" style="fill: #d55e00"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 183.6875 121.137896
+L 192.039112 121.137896
+L 192.039112 111.419497
+L 183.6875 111.419497
+z
+" clip-path="url(#p249ae1180d)" style="fill: #d55e00"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 183.6875 107.64012
+L 192.389805 107.64012
+L 192.389805 97.92172
+L 183.6875 97.92172
+z
+" clip-path="url(#p249ae1180d)" style="fill: #d55e00"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 183.6875 94.142343
+L 192.638673 94.142343
+L 192.638673 84.423944
+L 183.6875 84.423944
+z
+" clip-path="url(#p249ae1180d)" style="fill: #d55e00"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 183.6875 80.644566
+L 193.037346 80.644566
+L 193.037346 70.926167
+L 183.6875 70.926167
+z
+" clip-path="url(#p249ae1180d)" style="fill: #d55e00"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 183.6875 67.14679
+L 193.921056 67.14679
+L 193.921056 57.42839
+L 183.6875 57.42839
+z
+" clip-path="url(#p249ae1180d)" style="fill: #d55e00"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 183.6875 53.649013
+L 229.311308 53.649013
+L 229.311308 43.930614
+L 183.6875 43.930614
+z
+" clip-path="url(#p249ae1180d)" style="fill: #d55e00"/>
+   </g>
+   <g id="line2d_22">
+    <path d="M 183.6875 252.55225
+L 183.6875 33.99625
+" clip-path="url(#p249ae1180d)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #6b7280"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 126.8825 252.55225
+L 126.8825 33.99625
+" style="fill: none; stroke: #9ca3af; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 126.8825 252.55225
+L 240.4925 252.55225
+" style="fill: none; stroke: #9ca3af; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f2937" transform="translate(126.8825 14.798437)">Top Cox coefficients</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #1f2937" transform="translate(126.8825 25.99625)">Clinical + RNA</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p249ae1180d">
+   <rect x="126.8825" y="33.99625" width="113.61" height="218.556"/>
+  </clipPath>
+ </defs>
+</svg>
