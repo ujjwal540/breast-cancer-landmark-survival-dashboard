@@ -1,0 +1,5 @@
+model,horizon_months,ipcw_brier,mean_predicted_survival
+M1_Clinical,48,0.112810,0.866395
+M2_Clinical_RNA,48,0.114063,0.868692
+M3_Clinical_CNA,48,0.113792,0.870993
+M4_Multimodal,48,0.114905,0.873950

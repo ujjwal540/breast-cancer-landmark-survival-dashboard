@@ -1,0 +1,5 @@
+Model,Test_C_index,Test_patients,Test_events
+M1_Clinical,0.564552,205,30
+M2_Clinical_RNA,0.509892,205,30
+M3_Clinical_CNA,0.597593,205,30
+M4_Multimodal,0.569243,205,30

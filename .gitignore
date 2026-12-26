@@ -9,6 +9,14 @@ venv/
 # Patient-level data
 *.tar
 *.csv
+!results/Table_1_model_performance.csv
+!results/03_recomputed_performance.csv
+!results/calibration_results.csv
+!results/missing_modality_results.csv
+!results/M1_Clinical_calibration.csv
+!results/M2_Clinical_RNA_calibration.csv
+!results/M3_Clinical_CNA_calibration.csv
+!results/M4_Multimodal_calibration.csv
 *.xlsx
 
 # Private model artifacts

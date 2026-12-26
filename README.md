@@ -1,20 +1,30 @@
 # Breast Cancer Landmark RFS Research Dashboard
 
-Research visualization dashboard for the METABRIC five-year landmark study comparing clinical, RNA, CNA, and multi-omics penalized Cox models.
+Research visualization dashboard for the METABRIC 60-month landmark study comparing clinical, RNA, CNA, and multi-omics models.
 
 ## Dashboard
 
-This repository contains the Streamlit application and its research outputs.
+The Streamlit application is `app.py`. It presents the verified manuscript results supplied for the dashboard synchronization and loads existing cohort, survival, and coefficient outputs from the repository. It does not train models, regenerate data, or recalculate research metrics.
+
+Live dashboard: https://breast-cancer-landmark-survival-dashboard-hwfhyw8nem9hhbnxzwvi.streamlit.app/
 
 ## Features
 
-- Research cohort overview
-- Held-out model performance comparison
-- Five-year calibration visualization
-- Cox coefficient interpretation
-- Paired model comparisons
-- Research figures and architecture
-- Methodology and limitations
+- Research overview, landmark cohort, and study architecture
+- Test C-index comparison with 95% confidence intervals and cross-validation summary
+- 48-month calibration summary and source-backed calibration curves when available
+- Four verified missing-modality scenarios with the paired-difference interpretation
+- Existing Kaplan-Meier survival outputs
+- Model-specific Cox coefficient tables and plots
+- Research visualization gallery that excludes conflicting legacy plots
+
+The primary model comparison, cross-validation, calibration summary, test cohort, and missing-modality results are loaded from the synchronized CSV files in `results/`. These files contain the verified manuscript values supplied for this synchronization. In particular, Clinical + CNA is the highest-performing model by test C-index; Multi-Omics is not. Historical CSVs in `results/` and `tables/` are preserved but are not interchangeable with those final values and are not displayed as the primary comparison. The separate `performance.csv` values are not the final held-out test C-index comparison.
+
+## Result-file availability and provenance
+
+The repository now includes `Table_1_model_performance.csv`, `03_recomputed_performance.csv`, `calibration_results.csv`, `missing_modality_results.csv`, and the four five-point calibration files (`M1_Clinical_calibration.csv`, `M2_Clinical_RNA_calibration.csv`, `M3_Clinical_CNA_calibration.csv`, and `M4_Multimodal_calibration.csv`). The calibration summary and curves are loaded from these CSVs; the application validates the lowercase calibration columns and checks consistency between the summary and performance tables. These synchronized CSV rows were copied from the verified results supplied for this update; no metrics were recalculated and no model was retrained.
+
+The legacy C-index, missing-modality, and 36-month calibration figures are intentionally excluded from the current result views because they conflict with, or do not represent, the verified manuscript outputs. Existing survival and coefficient outputs are shown only in their respective sections.
 
 ## Repository structure
 
@@ -28,8 +38,8 @@ This repository contains the Streamlit application and its research outputs.
 ├── models/
 │   ├── manifest.json
 │   └── *_frozen.joblib
-├── results/       # CSV files loaded by app.py
-├── tables/        # Audited result tables
+├── results/       # Synchronized manuscript tables and existing research outputs
+├── tables/        # Existing supplementary and legacy result tables
 ├── KM_Analysis_Summary.json
 ├── KM_Number_At_Risk.csv
 └── Table_Final_Model_Performance.csv

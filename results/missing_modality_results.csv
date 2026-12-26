@@ -1,0 +1,5 @@
+Scenario,C_index,Delta_C_index
+All modalities,0.569243,0.000000
+RNA missing,0.596370,0.027126
+CNA missing,0.541505,-0.027738
+RNA and CNA missing,0.575974,0.006731
