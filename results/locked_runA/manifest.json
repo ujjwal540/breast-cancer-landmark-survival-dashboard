@@ -1,0 +1,20 @@
+{
+  "primary_run": "Run A",
+  "prediction_sha256": "bddac7af62da37181beec91bd8ef056ff9e641a3158fb587887d3569a07b9805",
+  "prediction_sha256_verified": true,
+  "source_archive": "METABRIC_PATH_A_LOCK_20261227_171117.zip",
+  "files": [
+    {
+      "destination": "results/locked_runA/status_LOCKED_RunA.json",
+      "sha256": "5c75b324c5b1ba9927ac60d2334ee9e34ac7d7b7b41f820d2131579ed8610dd2"
+    },
+    {
+      "destination": "results/locked_runA/01_RunA_60m_IPCW_Brier_verified.csv",
+      "sha256": "8b0bce12150bcb732b1d99492071e8a0cfb4490222ea449984d3bb7d986fa751"
+    },
+    {
+      "destination": "results/locked_runA/02_competing_risk_AJ_CIF_vs_KM.csv",
+      "sha256": "7f479f0011332a096a0c7e1d8a07cd6c76eab462f09e4e399bb59a30b39bb1c2"
+    }
+  ]
+}

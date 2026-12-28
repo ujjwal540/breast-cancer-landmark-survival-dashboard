@@ -16,34 +16,53 @@ primary views.
 - Endpoint: operational cause-specific recurrence-free survival (RFS).
 - Frozen model: pure L2 Ridge Cox (`penalizer = 0.1`, `l1_ratio = 0.0`).
 
-The app checks `audit/status_LOCKED_RunA.json` when present and stops unless
-`prediction_sha256_verified` is `true`. When the prediction CSV is present, its
-SHA-256 is checked against the locked value. The current checkout does not
-contain either source file, so the app uses the Run A summary constants in
-`app.py`; it does not claim the prediction CSV checksum was independently
-verified here. CI validates audit and prediction integrity whenever those
-files are present.
+The app checks `results/locked_runA/status_LOCKED_RunA.json`,
+`audit/status_LOCKED_RunA.json`, or `audit/audit_status.json` when present and
+stops unless `prediction_sha256_verified` is `true`. When the prediction CSV is
+present, its SHA-256 is checked against the locked value. The locked audit
+export is present and records the expected SHA-256. The patient-level
+prediction CSV is not bundled in the dashboard repository; the app reports
+that it relies on the audit attestation rather than re-hashing that file.
 
-Run A tertile-level calibration observations and fitted coefficient exports
-are not in this checkout. Their sections say so explicitly and do not
-substitute legacy CSVs or infer missing values. Run A figures may be added to
-`figures/locked_runA/` and `figures/supplementary/`.
+The app resolves source exports from `results/locked_runA/` first, followed by
+the existing `results/` and `tables/` aliases. It uses the
+`tables/dashboard_sync_manifest.json` to validate listed aggregate CSVs
+(normalizing Windows line endings before hash comparison). CSV and JSON reads
+are cached using content hash, modification time, and file size. No fallback
+result constants or legacy Run B metric tables are used.
+
+Available aggregate exports include the performance table, endpoint audit,
+12 calibration-tertile rows, calibration uncertainty, coefficient tables,
+60-month IPCW Brier summary, and competing-risk table. Files listed in the
+locked bundle manifest are checked by SHA-256. The paired-comparison export
+has only three of the six requested contrasts. The following data are still
+unavailable; the affected UI sections identify them and do not infer missing
+values:
+
+- `phase_C_results/05_test_predictions.csv`
+- A complete six-row `results/locked_runA/Table_Paired_Comparisons.csv`
+- A Run A recalibration-slope export (the available Brier and calibration
+  uncertainty files do not contain slope estimates or slope confidence
+  intervals)
+- `results/locked_runA/missing_modality_results.csv`
+
+Run A figures may be added to `figures/locked_runA/` and
+`figures/supplementary/`.
 
 ## Dashboard sections
 
-1. **Research Overview** — cohort flow, endpoint check, split counts, endpoint
-   accounting, and frozen model architecture.
+1. **Research Overview** — manifest-backed endpoint check, split counts, and
+    feature counts from the frozen-model manifest.
 2. **Model Comparison** — held-out C-indices and 95% confidence intervals,
-   plus all six paired bootstrap differences.
-3. **Calibration Analysis** — 60-month IPCW Brier scores, Brier skill scores,
-   calibration errors, recalibration slopes, and an explicit notice that
-   three-tertile observations are unavailable.
-4. **Missing-Modality Analysis** — same-model inference-time masking results
-   with paired confidence intervals.
-5. **Survival Analysis** — 60-month Kaplan–Meier estimates, numbers at risk,
-   and Aalen–Johansen competing-risk cumulative incidence sensitivity results.
-6. **Explainability** — fitted Cox coefficients when Run A exports are
-   available; no SHAP or causal-effect claims.
+    plus paired contrasts when present; incomplete contrast exports are flagged.
+3. **Calibration Analysis** — Run A 60-month three-tertile calibration,
+    uncertainty, and Brier/BSS exports; missing slope estimates are flagged.
+4. **Missing-Modality Analysis** — Run A same-model masking results only when
+    a locked Run A export is available.
+5. **Survival Analysis** — available KM summary, numbers-at-risk, and
+    Aalen–Johansen competing-risk exports.
+6. **Explainability** — manifest-backed fitted Cox coefficient exports, with no
+    SHAP or causal-effect claims.
 
 ## Scientific caveats
 

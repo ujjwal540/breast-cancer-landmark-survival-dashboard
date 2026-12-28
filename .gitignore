@@ -17,6 +17,8 @@ venv/
 !results/M2_Clinical_RNA_calibration.csv
 !results/M3_Clinical_CNA_calibration.csv
 !results/M4_Multimodal_calibration.csv
+!results/locked_runA/01_RunA_60m_IPCW_Brier_verified.csv
+!results/locked_runA/02_competing_risk_AJ_CIF_vs_KM.csv
 *.xlsx
 
 # Private model artifacts

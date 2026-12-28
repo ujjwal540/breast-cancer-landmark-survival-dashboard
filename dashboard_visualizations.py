@@ -222,7 +222,7 @@ def build_calibration_chart(curves):
         fig.add_trace(
             go.Scatter(
                 x=data["predicted"],
-                y=data["observed_ipcw"],
+                y=data["observed_km"],
                 mode="lines+markers",
                 name=model,
                 marker=dict(size=9, color=MODEL_COLORS[model], line=dict(width=1, color="#FFFFFF")),
@@ -230,7 +230,7 @@ def build_calibration_chart(curves):
                 customdata=data[["n"]],
                 hovertemplate=(
                     f"{model}<br>Mean predicted survival: %{{x:.4f}}<br>"
-                    "Observed survival (IPCW): %{y:.4f}<br>"
+                    "Observed KM RFS: %{y:.4f}<br>"
                     "Patients per bin: %{customdata[0]:.0f}<extra></extra>"
                 ),
                 showlegend=False,
@@ -259,7 +259,7 @@ def build_calibration_chart(curves):
             col=column,
         )
         fig.update_yaxes(
-            title_text="Observed survival (IPCW)",
+            title_text="Observed KM RFS",
             range=[0.78, 0.95],
             tickvals=[0.80, 0.85, 0.90, 0.95],
             tickformat=".2f",
@@ -267,7 +267,7 @@ def build_calibration_chart(curves):
             col=column,
         )
     fig.update_layout(
-        title="48-month calibration by model",
+        title="60-month three-tertile calibration by model",
         showlegend=False,
         margin=dict(l=76, r=24, t=76, b=66),
     )
