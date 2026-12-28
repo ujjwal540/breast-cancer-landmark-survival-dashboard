@@ -23,6 +23,9 @@ present, its SHA-256 is checked against the locked value. The locked audit
 export is present and records the expected SHA-256. The patient-level
 prediction CSV is not bundled in the dashboard repository; the app reports
 that it relies on the audit attestation rather than re-hashing that file.
+Row-level survival outcome/prediction exports (`results/04_survival_probabilities.csv`
+and `tables/04_survival_probabilities.csv`) are excluded from Git, and `.gitignore`
+also blocks common test-cohort and endpoint-record filenames.
 
 The app resolves source exports from `results/locked_runA/` first, followed by
 the existing `results/` and `tables/` aliases. It uses the

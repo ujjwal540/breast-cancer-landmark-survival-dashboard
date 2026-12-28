@@ -26,3 +26,11 @@ venv/
 *.pkl
 *.h5
 *.pt
+
+# Never publish row-level prediction or endpoint exports.
+**/04_survival_probabilities.csv
+**/05_test_predictions.csv
+**/X_test.csv
+**/Validated_Landmark_Endpoint.csv
+**/testing_cohort.csv
+!results/locked_runA/missing_modality_results_PROVISIONAL.csv

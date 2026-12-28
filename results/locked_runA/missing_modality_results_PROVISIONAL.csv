@@ -1,0 +1,5 @@
+scenario,runA_cindex,status
+All modalities,,PROVISIONAL_UNVERIFIED
+RNA missing,,PROVISIONAL_UNVERIFIED
+CNA missing,,PROVISIONAL_UNVERIFIED
+Both omics missing,,PROVISIONAL_UNVERIFIED

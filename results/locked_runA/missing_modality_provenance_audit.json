@@ -1,0 +1,46 @@
+{
+  "analysis": "Missing-Modality Analysis",
+  "status": "PROVISIONAL_UNVERIFIED",
+  "published_runA_results": {
+    "path": "results/locked_runA/missing_modality_results.csv",
+    "present": false,
+    "runA_cindex": {
+      "all_modalities": null,
+      "rna_missing": null,
+      "cna_missing": null,
+      "both_omics_missing": null
+    }
+  },
+  "patient_alignment": {
+    "source": "X_test.csv",
+    "status": "UNRESOLVED",
+    "identity_inferred_from_row_order": false,
+    "finding": "Feature parity failed across almost all 205 rows. A patient-linked split manifest, original split indices, and reproducible original preprocessing/split script have not been located."
+  },
+  "masking_provenance": {
+    "status": "UNVERIFIED",
+    "frozen_model_application": "UNVERIFIED",
+    "input_alignment": "UNVERIFIED",
+    "imputation_strategy": "UNVERIFIED",
+    "retraining": "UNVERIFIED",
+    "paired_bootstrap_method": "UNVERIFIED"
+  },
+  "quarantined_conflicting_branches": [
+    {
+      "label": "Older baseline — non-Run-A, provenance unverified",
+      "c_index": 0.539262,
+      "status": "QUARANTINED_NON_RUN_A"
+    },
+    {
+      "label": "Alternative / Run B — not established as Run A",
+      "c_index": 0.569243,
+      "status": "QUARANTINED_NON_RUN_A"
+    }
+  ],
+  "required_evidence": [
+    "Patient-linked X_test.csv with verified parity to the locked 205-row prediction matrix",
+    "Reproducible original split indices or patient-linked split manifest",
+    "Documented masking procedure, including fixed-model versus retraining behavior and imputation strategy",
+    "Run A masking outputs and paired bootstrap methodology"
+  ]
+}

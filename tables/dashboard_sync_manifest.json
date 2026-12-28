@@ -10,10 +10,10 @@
   "cohort_regeneration_performed": false,
   "files": [
     {
-      "source": "/content/drive/MyDrive/projectv2/breast_cancer_research_web/app.py",
+      "source": "repository-local dashboard update",
       "destination": "app.py",
       "state": "UPDATED",
-      "sha256": "48d2599177f35402ee1b456efc240cfd7e6e77e51c0a2e85e9e4c7a4c2583114"
+      "sha256": "2222f210f1c5a4180cf6079ba93fb55dfcfbd96c20d0268bf5eed44dd148d61c"
     },
     {
       "source": "/content/drive/MyDrive/projectv2/breast_cancer_research_web/requirements.txt",
@@ -22,10 +22,10 @@
       "sha256": "c0385058fc73d7d6ea6b04496ea04ca3cfc2fc626f378191084c43c16dea1d00"
     },
     {
-      "source": "/content/drive/MyDrive/projectv2/breast_cancer_research_web/.gitignore",
+      "source": "repository-local privacy-first update",
       "destination": ".gitignore",
-      "state": "UNCHANGED",
-      "sha256": "126aa2788ad400664b9b19b70b5df97fe68796a511aace01b59867a760c1f74e"
+      "state": "UPDATED",
+      "sha256": "49fbd49aaeb94e4f3ddd06b480c8e4652f51f5083441d75add1eb1c3696fb6da"
     },
     {
       "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/01_endpoint_audit.csv",
@@ -64,18 +64,6 @@
       "sha256": "35dd5964f12ba91001535e6c4677669dc43ed173506135f17545058517f7cbf7"
     },
     {
-      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/04_survival_probabilities.csv",
-      "destination": "results/04_survival_probabilities.csv",
-      "state": "UPDATED",
-      "sha256": "96c1bad0d7fe7a75bc72551d35cc37d6b000280e505063fd07e561f0e7a39b0b"
-    },
-    {
-      "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/04_survival_probabilities.csv",
-      "destination": "tables/04_survival_probabilities.csv",
-      "state": "UPDATED",
-      "sha256": "96c1bad0d7fe7a75bc72551d35cc37d6b000280e505063fd07e561f0e7a39b0b"
-    },
-    {
       "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/05_calibration.csv",
       "destination": "results/05_calibration.csv",
       "state": "UPDATED",
@@ -92,6 +80,18 @@
       "destination": "results/06_calibration_uncertainty.csv",
       "state": "UPDATED",
       "sha256": "ef18bed6b238989130ce18bd177b2ff5916303dd065228e153349c8c30f0444e"
+    },
+    {
+      "source": "repository-local provisional placeholder; Drive export not mounted",
+      "destination": "results/locked_runA/missing_modality_provenance_audit.json",
+      "state": "PROVISIONAL_UNVERIFIED",
+      "sha256": "a6958254d3bfa5683ce9b168f1ad9a2282fac0efddc0b8f75ba745ecc871d409"
+    },
+    {
+      "source": "repository-local provisional placeholder; Drive export not mounted",
+      "destination": "results/locked_runA/missing_modality_results_PROVISIONAL.csv",
+      "state": "PROVISIONAL_UNVERIFIED",
+      "sha256": "28934b58db04e3a8cf50b940713bff31a1ab5eebbab6b0d82fe0bcc322368a25"
     },
     {
       "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/06_calibration_uncertainty.csv",

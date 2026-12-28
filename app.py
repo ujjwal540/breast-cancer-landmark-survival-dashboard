@@ -173,7 +173,11 @@ def load_json_source(file_name, aliases=()):
         stop_with_error(f"Could not read {path.relative_to(ROOT)}: {error}")
     if not isinstance(data, dict):
         stop_with_error(f"{path.relative_to(ROOT)} must contain a JSON object.")
-    return {"data": data, "path": path}
+    return {
+        "data": data,
+        "path": path,
+        "manifest_verified": verify_manifest_hash(path, SYNC_MANIFEST_DATA),
+    }
 
 
 def source_caption(source):
@@ -455,6 +459,14 @@ MASKING_SOURCE = load_csv_source(
     "missing_modality_results.csv",
     required_columns={"Scenario", "C_index", "Delta_C_index"},
     locked_only=True,
+)
+PROVISIONAL_MASKING_SOURCE = load_csv_source(
+    "missing_modality_results_PROVISIONAL.csv",
+    required_columns={"scenario", "runA_cindex", "status"},
+    locked_only=True,
+)
+MASKING_PROVENANCE_SOURCE = load_json_source(
+    "missing_modality_provenance_audit.json"
 )
 KM_SUMMARY_SOURCE = load_json_source("KM_Analysis_Summary.json")
 RISK_SOURCE = load_csv_source(
@@ -813,18 +825,100 @@ elif page == "Calibration Analysis":
 
 elif page == "Missing-Modality Analysis":
     st.header("Missing-Modality Analysis")
-    if MASKING_SOURCE is None:
-        show_missing_source(
-            "results/locked_runA/missing_modality_results.csv",
-            "Run A same-model inference-time masking is unavailable. Legacy "
-            "missing-modality results are not used.",
-        )
-    else:
+    provenance = (
+        MASKING_PROVENANCE_SOURCE["data"]
+        if MASKING_PROVENANCE_SOURCE is not None
+        else None
+    )
+    verified_masking_available = (
+        MASKING_SOURCE is not None
+        and MASKING_SOURCE["manifest_verified"]
+        and provenance is not None
+        and provenance.get("status") == "PASS"
+    )
+    if verified_masking_available:
         masking = MASKING_SOURCE["data"].rename(
             columns={"C_index": "C-index", "Delta_C_index": "Delta C-index"}
         )
         st.dataframe(masking, hide_index=True, width="stretch")
         st.plotly_chart(build_missing_modality_chart(masking), width="stretch")
+    else:
+        with st.container(border=True):
+            st.subheader("Provisional — provenance unverified")
+            st.warning(
+                "`results/locked_runA/missing_modality_results.csv` is absent "
+                "from the published repository. `X_test.csv` parity with the "
+                "locked prediction rows is unresolved; row position is not "
+                "used to infer patient identity."
+            )
+            st.markdown("**Status:** `PROVISIONAL_UNVERIFIED`")
+            if PROVISIONAL_MASKING_SOURCE is None:
+                show_missing_source(
+                    "results/locked_runA/missing_modality_results_PROVISIONAL.csv",
+                    "No Run A C-index values are available.",
+                )
+            else:
+                provisional = PROVISIONAL_MASKING_SOURCE["data"].copy()
+                if (
+                    not provisional["status"].eq("PROVISIONAL_UNVERIFIED").all()
+                    or provisional["runA_cindex"].notna().any()
+                ):
+                    stop_with_error(
+                        "The provisional masking CSV must have "
+                        "PROVISIONAL_UNVERIFIED status and empty Run A C-index values."
+                    )
+                st.dataframe(
+                    provisional.rename(
+                        columns={
+                            "scenario": "Scenario",
+                            "runA_cindex": "Run A C-index (unavailable)",
+                            "status": "Status",
+                        }
+                    ),
+                    hide_index=True,
+                    width="stretch",
+                )
+                st.caption(source_caption(PROVISIONAL_MASKING_SOURCE))
+
+            if provenance is None:
+                show_missing_source(
+                    "results/locked_runA/missing_modality_provenance_audit.json",
+                    "The provenance audit is unavailable.",
+                )
+            else:
+                patient_alignment = provenance.get("patient_alignment")
+                if (
+                    provenance.get("status") != "PROVISIONAL_UNVERIFIED"
+                    or not isinstance(patient_alignment, dict)
+                    or patient_alignment.get("status") != "UNRESOLVED"
+                ):
+                    stop_with_error(
+                        "The missing-modality provenance audit has an unexpected status."
+                    )
+                notes = provenance.get("quarantined_conflicting_branches", [])
+                if not isinstance(notes, list) or any(
+                    not isinstance(note, dict)
+                    or note.get("status") != "QUARANTINED_NON_RUN_A"
+                    for note in notes
+                ):
+                    stop_with_error(
+                        "Conflicting missing-modality values must be quarantined "
+                        "as non-Run-A."
+                    )
+                st.markdown("**Quarantined conflicting branches — not Run A**")
+                if notes:
+                    st.dataframe(
+                        pd.DataFrame(notes).rename(
+                            columns={
+                                "label": "Non-Run-A note",
+                                "c_index": "Reported C-index (unverified)",
+                                "status": "Provenance status",
+                            }
+                        ),
+                        hide_index=True,
+                        width="stretch",
+                    )
+                st.caption(source_caption(MASKING_PROVENANCE_SOURCE))
 
 elif page == "Survival Analysis":
     st.header("Survival Analysis")
