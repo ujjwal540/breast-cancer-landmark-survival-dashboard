@@ -275,7 +275,17 @@ def build_calibration_chart(curves):
 
 
 def build_missing_modality_chart(results):
-    data = results.set_index("Scenario").loc[list(SCENARIO_COLORS)].reset_index()
+    scenario_order = [
+        "All modalities",
+        "RNA missing",
+        "CNA missing",
+        (
+            "Both omics missing"
+            if "Both omics missing" in set(results["Scenario"])
+            else "RNA and CNA missing"
+        ),
+    ]
+    data = results.set_index("Scenario").loc[scenario_order].reset_index()
     fig = make_subplots(
         rows=1,
         cols=2,
@@ -285,7 +295,9 @@ def build_missing_modality_chart(results):
         column_widths=[0.52, 0.48],
     )
     for _, row in data.iterrows():
-        color = SCENARIO_COLORS[row["Scenario"]]
+        color = SCENARIO_COLORS.get(
+            row["Scenario"], SCENARIO_COLORS["RNA and CNA missing"]
+        )
         fig.add_trace(
             go.Scatter(
                 x=[row["C-index"]],
@@ -337,13 +349,13 @@ def build_missing_modality_chart(results):
     )
     fig.update_yaxes(
         categoryorder="array",
-        categoryarray=list(SCENARIO_COLORS)[::-1],
+        categoryarray=scenario_order[::-1],
         row=1,
         col=1,
     )
     fig.update_yaxes(
         categoryorder="array",
-        categoryarray=list(SCENARIO_COLORS)[::-1],
+        categoryarray=scenario_order[::-1],
         row=1,
         col=2,
     )
