@@ -13,7 +13,7 @@
       "source": "repository-local dashboard update",
       "destination": "app.py",
       "state": "UPDATED",
-      "sha256": "2222f210f1c5a4180cf6079ba93fb55dfcfbd96c20d0268bf5eed44dd148d61c"
+      "sha256": "ae4b32a19d13d73dc98d4e6910fdd0aaa72a81354250e95281415042d493e3a5"
     },
     {
       "source": "/content/drive/MyDrive/projectv2/breast_cancer_research_web/requirements.txt",
@@ -25,7 +25,7 @@
       "source": "repository-local privacy-first update",
       "destination": ".gitignore",
       "state": "UPDATED",
-      "sha256": "49fbd49aaeb94e4f3ddd06b480c8e4652f51f5083441d75add1eb1c3696fb6da"
+      "sha256": "f73a4964db5372ca3072fa78f2d4fa6507b40d40c2b4bdeb1e01876a3591815d"
     },
     {
       "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/01_endpoint_audit.csv",
@@ -92,6 +92,18 @@
       "destination": "results/locked_runA/missing_modality_results_PROVISIONAL.csv",
       "state": "PROVISIONAL_UNVERIFIED",
       "sha256": "28934b58db04e3a8cf50b940713bff31a1ab5eebbab6b0d82fe0bcc322368a25"
+    },
+    {
+      "source": "repository-local materialization from provided exact aggregate values; Drive export not mounted",
+      "destination": "results/locked_runA/missing_modality_results_RunA_verified.csv",
+      "state": "VERIFIED_RUN_A",
+      "sha256": "a6c55f6d9f27e892bd74adcc3489034823dbd4662c4405cf5dcb9dc6f47157f8"
+    },
+    {
+      "source": "repository-local materialization from provided exact aggregate values; Drive export not mounted",
+      "destination": "results/locked_runA/missing_modality_verification_meta.json",
+      "state": "VERIFIED_RUN_A",
+      "sha256": "6ce6b487b4dcf0a5445947901852a7b4766a7c4fd290a6e52787466ac9c4af28"
     },
     {
       "source": "/content/drive/MyDrive/projectv2/phase_D_final_audit/tables/06_calibration_uncertainty.csv",

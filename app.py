@@ -10,7 +10,6 @@ from dashboard_visualizations import (
     build_calibration_chart,
     build_coefficient_chart,
     build_cohort_chart,
-    build_missing_modality_chart,
     build_performance_chart,
 )
 
@@ -455,10 +454,20 @@ AJ_SOURCE = load_csv_source(
         "Overest_CI_hi",
     },
 )
-MASKING_SOURCE = load_csv_source(
-    "missing_modality_results.csv",
-    required_columns={"Scenario", "C_index", "Delta_C_index"},
+VERIFIED_MASKING_SOURCE = load_csv_source(
+    "missing_modality_results_RunA_verified.csv",
+    required_columns={
+        "Scenario",
+        "C_index",
+        "Delta_C_index",
+        "CI_lower",
+        "CI_upper",
+        "Status",
+    },
     locked_only=True,
+)
+MASKING_VERIFICATION_META_SOURCE = load_json_source(
+    "missing_modality_verification_meta.json"
 )
 PROVISIONAL_MASKING_SOURCE = load_csv_source(
     "missing_modality_results_PROVISIONAL.csv",
@@ -825,33 +834,116 @@ elif page == "Calibration Analysis":
 
 elif page == "Missing-Modality Analysis":
     st.header("Missing-Modality Analysis")
-    provenance = (
-        MASKING_PROVENANCE_SOURCE["data"]
-        if MASKING_PROVENANCE_SOURCE is not None
-        else None
-    )
     verified_masking_available = (
-        MASKING_SOURCE is not None
-        and MASKING_SOURCE["manifest_verified"]
-        and provenance is not None
-        and provenance.get("status") == "PASS"
+        VERIFIED_MASKING_SOURCE is not None
+        and VERIFIED_MASKING_SOURCE["manifest_verified"]
+        and MASKING_VERIFICATION_META_SOURCE is not None
+        and MASKING_VERIFICATION_META_SOURCE["manifest_verified"]
+        and MASKING_VERIFICATION_META_SOURCE["data"].get("status")
+        == "VERIFIED_RUN_A"
     )
     if verified_masking_available:
-        masking = MASKING_SOURCE["data"].rename(
-            columns={"C_index": "C-index", "Delta_C_index": "Delta C-index"}
+        masking = VERIFIED_MASKING_SOURCE["data"].copy()
+        expected_scenarios = {
+            "All modalities",
+            "RNA missing",
+            "CNA missing",
+            "Both omics missing",
+        }
+        if (
+            len(masking) != 4
+            or not masking["Scenario"].is_unique
+            or set(masking["Scenario"]) != expected_scenarios
+        ):
+            stop_with_error(
+                "The verified Run A missing-modality export must contain the "
+                "four expected scenarios exactly once."
+            )
+        for column in ["C_index", "Delta_C_index", "CI_lower", "CI_upper"]:
+            masking[column] = pd.to_numeric(masking[column], errors="coerce")
+        reference = masking.loc[masking["Scenario"].eq("All modalities")]
+        paired = masking.loc[~masking["Scenario"].eq("All modalities")]
+        if (
+            masking[["C_index", "Delta_C_index"]].isna().any().any()
+            or not reference["Delta_C_index"].eq(0.0).all()
+            or not reference["Status"].eq("Reference").all()
+            or paired[["C_index", "Delta_C_index", "CI_lower", "CI_upper"]]
+            .isna()
+            .any()
+            .any()
+            or not paired["Status"].eq("Paired CI spans zero").all()
+            or not (
+                paired["CI_lower"].lt(0) & paired["CI_upper"].gt(0)
+            ).all()
+        ):
+            stop_with_error(
+                "The verified missing-modality export has invalid reference "
+                "or paired confidence-interval values."
+            )
+        display_rows = []
+        for row in masking.to_dict("records"):
+            is_reference = row["Scenario"] == "All modalities"
+            display_rows.append(
+                {
+                    "Scenario": row["Scenario"],
+                    "C-index": f"{row['C_index']:.6f}",
+                    "Δ C-index": (
+                        "0.000000"
+                        if is_reference
+                        else f"{row['Delta_C_index']:+.6f}"
+                    ),
+                    "95% CI": (
+                        "Reference"
+                        if is_reference
+                        else f"{row['CI_lower']:.6f} to {row['CI_upper']:.6f}"
+                    ),
+                    "Interpretation": (
+                        "Reference" if is_reference else "Paired CI spans zero"
+                    ),
+                }
+            )
+        st.dataframe(pd.DataFrame(display_rows), hide_index=True, width="stretch")
+
+        verification = MASKING_VERIFICATION_META_SOURCE["data"]
+        bootstrap = verification.get("bootstrap")
+        parity = verification.get("prediction_output_parity")
+        if not isinstance(bootstrap, dict) or not isinstance(parity, dict):
+            stop_with_error(
+                "The verified masking metadata must include bootstrap and "
+                "prediction-output parity details."
+            )
+        try:
+            replicates = int(bootstrap["replicates"])
+            seed = int(bootstrap["seed"])
+            parity_difference = float(parity["max_abs_difference"])
+        except (KeyError, TypeError, ValueError) as error:
+            stop_with_error(f"The verified masking metadata is incomplete: {error}")
+        if (
+            replicates != 2000
+            or seed != 42
+            or parity.get("status") != "PASS"
+        ):
+            stop_with_error(
+                "The verified masking metadata does not match the locked "
+                "bootstrap or prediction-parity settings."
+            )
+        st.info(
+            "Exploratory same-model inference-time masking; "
+            f"B = {replicates:,}, seed = {seed}. Prediction-output parity "
+            f"versus `05_test_predictions.csv`: max |Δ| = "
+            f"{parity_difference:.3e}. All three paired 95% CIs span zero; "
+            "no statistically significant difference from full modalities. "
+            "Research use only; not clinically validated."
         )
-        st.dataframe(masking, hide_index=True, width="stretch")
-        st.plotly_chart(build_missing_modality_chart(masking), width="stretch")
+        st.caption(source_caption(VERIFIED_MASKING_SOURCE))
+        st.caption(source_caption(MASKING_VERIFICATION_META_SOURCE))
     else:
         with st.container(border=True):
             st.subheader("Provisional — provenance unverified")
             st.warning(
-                "`results/locked_runA/missing_modality_results.csv` is absent "
-                "from the published repository. `X_test.csv` parity with the "
-                "locked prediction rows is unresolved; row position is not "
-                "used to infer patient identity."
+                "`results/locked_runA/missing_modality_results_RunA_verified.csv` "
+                "is unavailable. No verified Run A C-index values are displayed."
             )
-            st.markdown("**Status:** `PROVISIONAL_UNVERIFIED`")
             if PROVISIONAL_MASKING_SOURCE is None:
                 show_missing_source(
                     "results/locked_runA/missing_modality_results_PROVISIONAL.csv",
@@ -867,58 +959,122 @@ elif page == "Missing-Modality Analysis":
                         "The provisional masking CSV must have "
                         "PROVISIONAL_UNVERIFIED status and empty Run A C-index values."
                     )
+                provisional_display = provisional[
+                    ["scenario", "runA_cindex", "status"]
+                ].rename(
+                    columns={
+                        "scenario": "Scenario",
+                        "runA_cindex": "Run A C-index (unavailable)",
+                        "status": "Status",
+                    }
+                )
+                provisional_display["Run A C-index (unavailable)"] = "Unavailable"
+                provisional_display["Status"] = (
+                    "Provisional — provenance unverified"
+                )
                 st.dataframe(
-                    provisional.rename(
-                        columns={
-                            "scenario": "Scenario",
-                            "runA_cindex": "Run A C-index (unavailable)",
-                            "status": "Status",
-                        }
-                    ),
+                    provisional_display,
                     hide_index=True,
                     width="stretch",
                 )
                 st.caption(source_caption(PROVISIONAL_MASKING_SOURCE))
 
-            if provenance is None:
-                show_missing_source(
-                    "results/locked_runA/missing_modality_provenance_audit.json",
-                    "The provenance audit is unavailable.",
+    with st.expander("Audit & Quarantined Branches", expanded=False):
+        verification = (
+            MASKING_VERIFICATION_META_SOURCE["data"]
+            if MASKING_VERIFICATION_META_SOURCE is not None
+            else None
+        )
+        provenance = (
+            MASKING_PROVENANCE_SOURCE["data"]
+            if MASKING_PROVENANCE_SOURCE is not None
+            else None
+        )
+        audit = verification if verification is not None else provenance
+        if audit is None:
+            show_missing_source(
+                "results/locked_runA/missing_modality_verification_meta.json",
+                "The masking provenance and parity audit is unavailable.",
+            )
+        else:
+            parity = audit.get("prediction_output_parity")
+            if isinstance(parity, dict):
+                st.markdown("**Prediction-output parity**")
+                st.write(
+                    f"Compared with `{parity.get('compared_against', 'locked prediction export')}`; "
+                    f"maximum absolute difference: "
+                    f"{float(parity.get('max_abs_difference', 0.0)):.3e}."
+                )
+                st.caption(
+                    "Prediction-output parity does not establish patient-to-feature "
+                    "row identity in X_test.csv."
+                )
+
+            alignment = audit.get(
+                "x_test_feature_alignment", audit.get("patient_alignment")
+            )
+            if isinstance(alignment, dict):
+                st.markdown("**X_test.csv feature/patient alignment: unresolved**")
+                st.write(alignment.get("finding", "Alignment evidence is incomplete."))
+                st.caption(
+                    "Patient identity is not inferred from row position."
                 )
             else:
-                patient_alignment = provenance.get("patient_alignment")
-                if (
-                    provenance.get("status") != "PROVISIONAL_UNVERIFIED"
-                    or not isinstance(patient_alignment, dict)
-                    or patient_alignment.get("status") != "UNRESOLVED"
-                ):
-                    stop_with_error(
-                        "The missing-modality provenance audit has an unexpected status."
+                show_missing_source(
+                    "X_test.csv parity and patient-linked split evidence",
+                    "Feature/patient alignment remains unresolved.",
+                )
+
+            source_details = audit.get("source")
+            if (
+                isinstance(source_details, dict)
+                and source_details.get("drive_export_mounted_locally") is False
+            ):
+                st.caption(
+                    "The named Drive export was not mounted locally; the aggregate "
+                    "file was materialized from the exact values supplied in the "
+                    "update request."
+                )
+
+            notes = audit.get("quarantined_conflicting_branches", [])
+            if not isinstance(notes, list) or any(
+                not isinstance(note, dict)
+                or note.get("status") != "QUARANTINED_NON_RUN_A"
+                for note in notes
+            ):
+                stop_with_error(
+                    "Conflicting missing-modality values must be quarantined "
+                    "as non-Run-A."
+                )
+            st.markdown("**Legacy branch comparisons — not Run A**")
+            if notes:
+                legacy_rows = []
+                for note in notes:
+                    try:
+                        c_index = float(note["c_index"])
+                    except (KeyError, TypeError, ValueError) as error:
+                        stop_with_error(
+                            f"A quarantined branch value is invalid: {error}"
+                        )
+                    legacy_rows.append(
+                        {
+                            "Branch": note["label"],
+                            "Reported C-index": f"{c_index:.6f}",
+                            "Qualification": (
+                                "Legacy, unverified; not pooled or reported as Run A"
+                            ),
+                        }
                     )
-                notes = provenance.get("quarantined_conflicting_branches", [])
-                if not isinstance(notes, list) or any(
-                    not isinstance(note, dict)
-                    or note.get("status") != "QUARANTINED_NON_RUN_A"
-                    for note in notes
-                ):
-                    stop_with_error(
-                        "Conflicting missing-modality values must be quarantined "
-                        "as non-Run-A."
-                    )
-                st.markdown("**Quarantined conflicting branches — not Run A**")
-                if notes:
-                    st.dataframe(
-                        pd.DataFrame(notes).rename(
-                            columns={
-                                "label": "Non-Run-A note",
-                                "c_index": "Reported C-index (unverified)",
-                                "status": "Provenance status",
-                            }
-                        ),
-                        hide_index=True,
-                        width="stretch",
-                    )
-                st.caption(source_caption(MASKING_PROVENANCE_SOURCE))
+                st.dataframe(
+                    pd.DataFrame(legacy_rows), hide_index=True, width="stretch"
+                )
+            source = (
+                MASKING_VERIFICATION_META_SOURCE
+                if MASKING_VERIFICATION_META_SOURCE is not None
+                else MASKING_PROVENANCE_SOURCE
+            )
+            if source is not None:
+                st.caption(source_caption(source))
 
 elif page == "Survival Analysis":
     st.header("Survival Analysis")

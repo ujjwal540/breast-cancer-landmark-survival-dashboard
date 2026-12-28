@@ -36,18 +36,23 @@ result constants or legacy Run B metric tables are used.
 
 Available aggregate exports include the performance table, endpoint audit,
 12 calibration-tertile rows, calibration uncertainty, coefficient tables,
-60-month IPCW Brier summary, and competing-risk table. Files listed in the
+60-month IPCW Brier summary, competing-risk table, and verified Run A
+same-model inference-time missing-modality results. Files listed in the
 locked bundle manifest are checked by SHA-256. The paired-comparison export
 has only three of the six requested contrasts. The following data are still
 unavailable; the affected UI sections identify them and do not infer missing
 values:
+
+The named Google Drive export was not mounted locally during this update. The
+verified aggregate missing-modality table and metadata were materialized from
+the exact values supplied in the update request; this is recorded in the
+repository synchronization manifest and verification metadata.
 
 - `phase_C_results/05_test_predictions.csv`
 - A complete six-row `results/locked_runA/Table_Paired_Comparisons.csv`
 - A Run A recalibration-slope export (the available Brier and calibration
   uncertainty files do not contain slope estimates or slope confidence
   intervals)
-- `results/locked_runA/missing_modality_results.csv`
 
 Run A figures may be added to `figures/locked_runA/` and
 `figures/supplementary/`.
@@ -60,8 +65,10 @@ Run A figures may be added to `figures/locked_runA/` and
     plus paired contrasts when present; incomplete contrast exports are flagged.
 3. **Calibration Analysis** — Run A 60-month three-tertile calibration,
     uncertainty, and Brier/BSS exports; missing slope estimates are flagged.
-4. **Missing-Modality Analysis** — Run A same-model masking results only when
-    a locked Run A export is available.
+4. **Missing-Modality Analysis** — verified Run A same-model inference-time
+    masking results (`B = 2,000`, seed `42`); all three paired 95% confidence
+    intervals span zero. The `X_test.csv` feature/patient alignment caveat and
+    non-Run-A legacy branch values are contained in a collapsed audit expander.
 5. **Survival Analysis** — available KM summary, numbers-at-risk, and
     Aalen–Johansen competing-risk exports.
 6. **Explainability** — manifest-backed fitted Cox coefficient exports, with no

@@ -34,3 +34,4 @@ venv/
 **/Validated_Landmark_Endpoint.csv
 **/testing_cohort.csv
 !results/locked_runA/missing_modality_results_PROVISIONAL.csv
+!results/locked_runA/missing_modality_results_RunA_verified.csv

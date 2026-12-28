@@ -1,0 +1,5 @@
+Scenario,C_index,Delta_C_index,CI_lower,CI_upper,Status
+All modalities,0.544565,0.000000,,,Reference
+RNA missing,0.567612,0.023047,-0.028727,0.077446,Paired CI spans zero
+CNA missing,0.567204,0.022639,-0.062391,0.114490,Paired CI spans zero
+Both omics missing,0.578421,0.033857,-0.080150,0.141854,Paired CI spans zero

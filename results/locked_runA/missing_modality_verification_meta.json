@@ -1,0 +1,41 @@
+{
+  "analysis": "Missing-Modality Analysis",
+  "status": "VERIFIED_RUN_A",
+  "verification_scope": "Same-model inference-time masking aggregate results; X_test.csv feature/patient alignment remains unresolved.",
+  "source": {
+    "expected_drive_export": "dashboard_RunA_sync_verified/results/locked_runA/missing_modality_results_RunA_verified.csv",
+    "drive_export_mounted_locally": false,
+    "local_file_materialized_from": "Exact aggregate values supplied in the repository update request."
+  },
+  "method": "Same-model inference-time masking",
+  "model": "Frozen Multi_Omics model",
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 42
+  },
+  "prediction_output_parity": {
+    "status": "PASS",
+    "compared_against": "phase_C_results/05_test_predictions.csv",
+    "expected_prediction_sha256": "bddac7af62da37181beec91bd8ef056ff9e641a3158fb587887d3569a07b9805",
+    "max_abs_difference": 4.441e-16
+  },
+  "x_test_feature_alignment": {
+    "status": "UNRESOLVED",
+    "source": "X_test.csv",
+    "identity_inferred_from_row_order": false,
+    "finding": "Feature parity failed across almost all 205 rows. A patient-linked split manifest, original split indices, and reproducible original preprocessing/split script have not been located."
+  },
+  "interpretation": "All three paired 95% confidence intervals span zero; no statistically significant difference from full modalities.",
+  "quarantined_conflicting_branches": [
+    {
+      "label": "Older baseline — non-Run-A, provenance unverified",
+      "c_index": 0.539262,
+      "status": "QUARANTINED_NON_RUN_A"
+    },
+    {
+      "label": "Alternative / Run B — not established as Run A",
+      "c_index": 0.569243,
+      "status": "QUARANTINED_NON_RUN_A"
+    }
+  ]
+}
