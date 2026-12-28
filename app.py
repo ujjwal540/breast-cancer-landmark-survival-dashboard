@@ -26,6 +26,7 @@ SYNC_MANIFEST = TABLES / "dashboard_sync_manifest.json"
 PREDICTION_SHA256 = (
     "bddac7af62da37181beec91bd8ef056ff9e641a3158fb587887d3569a07b9805"
 )
+RUN_A_SOURCE_COMMIT = "01a3358"
 
 MODEL_LABELS = {
     "Clinical": "Clinical",
@@ -467,10 +468,12 @@ CALIBRATION_SUMMARY = load_calibration_summary(
 
 st.title("Breast Cancer Landmark RFS Research Dashboard")
 st.caption(
-    "Run A aggregate exports | 60-month landmark | retrospective and exploratory"
+    f"Run A source commit: `{RUN_A_SOURCE_COMMIT}` | aggregate exports | "
+    "60-month landmark | retrospective and exploratory"
 )
 st.warning("Research use only; not clinically validated.")
 
+st.sidebar.caption(f"Run A source commit: `{RUN_A_SOURCE_COMMIT}`")
 page = st.sidebar.radio(
     "Research sections",
     [
