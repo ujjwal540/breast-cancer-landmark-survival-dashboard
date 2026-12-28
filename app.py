@@ -915,7 +915,6 @@ elif page == "Missing-Modality Analysis":
         try:
             replicates = int(bootstrap["replicates"])
             seed = int(bootstrap["seed"])
-            parity_difference = float(parity["max_abs_difference"])
         except (KeyError, TypeError, ValueError) as error:
             stop_with_error(f"The verified masking metadata is incomplete: {error}")
         if (
@@ -928,15 +927,11 @@ elif page == "Missing-Modality Analysis":
                 "bootstrap or prediction-parity settings."
             )
         st.info(
-            "Exploratory same-model inference-time masking; "
-            f"B = {replicates:,}, seed = {seed}. Prediction-output parity "
-            f"versus `05_test_predictions.csv`: max |Δ| = "
-            f"{parity_difference:.3e}. All three paired 95% CIs span zero; "
-            "no statistically significant difference from full modalities. "
-            "Research use only; not clinically validated."
+            "Exploratory same-model inference-time masking "
+            f"(B = {replicates:,}, seed = {seed}); no statistically significant "
+            "difference from full modalities. Research use only; not clinically "
+            "validated."
         )
-        st.caption(source_caption(VERIFIED_MASKING_SOURCE))
-        st.caption(source_caption(MASKING_VERIFICATION_META_SOURCE))
     else:
         with st.container(border=True):
             st.subheader("Provisional — provenance unverified")
@@ -977,9 +972,8 @@ elif page == "Missing-Modality Analysis":
                     hide_index=True,
                     width="stretch",
                 )
-                st.caption(source_caption(PROVISIONAL_MASKING_SOURCE))
 
-    with st.expander("Audit & Quarantined Branches", expanded=False):
+    with st.expander("Provenance & Alignment Audit (Collapsed)", expanded=False):
         verification = (
             MASKING_VERIFICATION_META_SOURCE["data"]
             if MASKING_VERIFICATION_META_SOURCE is not None
@@ -1071,7 +1065,11 @@ elif page == "Missing-Modality Analysis":
             source = (
                 MASKING_VERIFICATION_META_SOURCE
                 if MASKING_VERIFICATION_META_SOURCE is not None
-                else MASKING_PROVENANCE_SOURCE
+                else (
+                    MASKING_PROVENANCE_SOURCE
+                    if MASKING_PROVENANCE_SOURCE is not None
+                    else PROVISIONAL_MASKING_SOURCE
+                )
             )
             if source is not None:
                 st.caption(source_caption(source))
