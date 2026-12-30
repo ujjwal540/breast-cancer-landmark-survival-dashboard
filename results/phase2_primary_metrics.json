@@ -1,0 +1,175 @@
+{
+  "source_label": "Cancer Medicine finalized manuscript metrics; synchronized from the exact values supplied for this dashboard update (analysis not rerun here)",
+  "phase2_protocol": "Phase 2 primary internal validation: 5-fold outer / 3-fold inner nested cross-validation, with training-fold 2-component RNA/CNA PCA and 200-resample Harrell bootstrap optimism correction on the development cohort (n = 817, 121 events).",
+  "research_disclaimer": {
+    "banner": "RESEARCH USE ONLY — NOT CLINICALLY VALIDATED. No external validation cohort is available.",
+    "details": "Baseline assay timing is unverified because data_clinical_sample.txt is absent. The primary Cox/KM analysis is operational cause-specific RFS and censors 102 competing deaths without recorded recurrence. The 20-gene panel selection provenance is unconfirmed; 0 pending rows in the template does not establish a pre-specified panel identity."
+  },
+  "cohort": {
+    "n": 1022,
+    "events": 151,
+    "development_n": 817,
+    "development_events": 121,
+    "split_n": 205,
+    "split_events": 30,
+    "km_60_month": {
+      "full": 0.8333,
+      "development": 0.8342,
+      "split": 0.8297
+    },
+    "at_risk": [
+      {"Months": 0, "Patients_at_risk": 1022},
+      {"Months": 12, "Patients_at_risk": 946},
+      {"Months": 24, "Patients_at_risk": 872},
+      {"Months": 36, "Patients_at_risk": 793},
+      {"Months": 48, "Patients_at_risk": 714},
+      {"Months": 60, "Patients_at_risk": 627}
+    ]
+  },
+  "competing_risks_60_month": {
+    "recurrence_cif": 0.1586,
+    "recurrence_ci": [0.1372, 0.1819],
+    "death_cif": 0.1088,
+    "death_ci": [0.0895, 0.1280],
+    "naive_one_minus_km": 0.1667,
+    "naive_gap_percentage_points": 0.81
+  },
+  "phase2_models": [
+    {
+      "model": "Clinical",
+      "mean_penalizer": 5.00,
+      "mean_inner_cv_c": 0.6114,
+      "outer_oof_c": 0.6224,
+      "apparent_c": 0.6451,
+      "optimism": 0.0200,
+      "corrected_c": 0.6251,
+      "mean_encoded_features": 14.8
+    },
+    {
+      "model": "Clinical + RNA PCA",
+      "mean_penalizer": 5.15,
+      "mean_inner_cv_c": 0.6048,
+      "outer_oof_c": 0.6183,
+      "apparent_c": 0.6503,
+      "optimism": 0.0239,
+      "corrected_c": 0.6264,
+      "mean_encoded_features": 16.8
+    },
+    {
+      "model": "Clinical + CNA PCA",
+      "mean_penalizer": 7.00,
+      "mean_inner_cv_c": 0.6055,
+      "outer_oof_c": 0.6137,
+      "apparent_c": 0.6478,
+      "optimism": 0.0231,
+      "corrected_c": 0.6248,
+      "mean_encoded_features": 16.8
+    },
+    {
+      "model": "Multi-omics PCA",
+      "mean_penalizer": 8.20,
+      "mean_inner_cv_c": 0.6002,
+      "outer_oof_c": 0.6160,
+      "apparent_c": 0.6540,
+      "optimism": 0.0266,
+      "corrected_c": 0.6274,
+      "mean_encoded_features": 18.8
+    }
+  ],
+  "pairwise_oof_bootstrap": {
+    "replicates": 1000,
+    "seed": 42,
+    "bh_fdr_secondary_contrasts": 5
+  },
+  "pairwise_oof_contrasts": [
+    {
+      "comparison": "Primary: Multi-omics PCA vs Clinical",
+      "delta_c": -0.0134,
+      "ci_lower": -0.0355,
+      "ci_upper": 0.0060,
+      "p_value": 0.244,
+      "q_value": null
+    },
+    {
+      "comparison": "Clinical + RNA PCA vs Clinical",
+      "delta_c": -0.0315,
+      "ci_lower": -0.0579,
+      "ci_upper": -0.0075,
+      "p_value": 0.012,
+      "q_value": 0.060
+    },
+    {
+      "comparison": "Clinical + CNA PCA vs Clinical",
+      "delta_c": -0.0111,
+      "ci_lower": -0.0331,
+      "ci_upper": 0.0100,
+      "p_value": 0.324,
+      "q_value": 0.405
+    },
+    {
+      "comparison": "Multi-omics PCA vs Clinical + RNA PCA",
+      "delta_c": 0.0181,
+      "ci_lower": -0.0060,
+      "ci_upper": 0.0443,
+      "p_value": 0.146,
+      "q_value": 0.365
+    },
+    {
+      "comparison": "Multi-omics PCA vs Clinical + CNA PCA",
+      "delta_c": -0.0023,
+      "ci_lower": -0.0224,
+      "ci_upper": 0.0176,
+      "p_value": 0.804,
+      "q_value": 0.804
+    },
+    {
+      "comparison": "Clinical + CNA PCA vs Clinical + RNA PCA",
+      "delta_c": 0.0204,
+      "ci_lower": -0.0145,
+      "ci_upper": 0.0559,
+      "p_value": 0.254,
+      "q_value": 0.405
+    }
+  ],
+  "comparators": [
+    {"Comparator": "Approximate CTS5", "C-index": 0.6347, "Cohort": "Development", "n": 817},
+    {"Comparator": "Approximate CTS5", "C-index": 0.5894, "Cohort": "Split (Run A audit)", "n": 205}
+  ],
+  "power_mdes": [
+    {"Contrast": "RNA vs Clinical", "80%-power MDE": 0.1029, "SE": 0.0367},
+    {"Contrast": "CNA vs Clinical", "80%-power MDE": 0.1558, "SE": 0.0556},
+    {"Contrast": "Multi-omics vs Clinical", "80%-power MDE": 0.1521, "SE": 0.0543}
+  ],
+  "penalizer_sensitivity": {
+    "minimum": 0.01,
+    "maximum": 10.0,
+    "grid_values_and_performance": null,
+    "note": "The reported penalizer sensitivity range is 0.01–10.0. Grid-level performance values were not supplied for synchronization and are not reconstructed."
+  },
+  "reconciliation_note": "Phase 2 outer OOF C-indices (0.6137–0.6224), the legacy 5-fold CV grid, and Run A split C-indices (0.5446–0.5613) estimate performance under different resampling, tuning, cohort, and evaluation procedures. They are not directly comparable; Run A is quarantined as a supplementary audit and does not replace Phase 2.",
+  "calibration": {
+    "primary_slope_penalizer_range": [5.0, 10.0],
+    "primary_slope_values_omitted_range": [12.9, 25.6],
+    "warning": "ConvergenceWarning",
+    "reason": "Numerical instability"
+  },
+  "legacy_run_a": {
+    "status": "Quarantined Legacy Audit (Supplementary Only)",
+    "penalizer": 0.1,
+    "l1_ratio": 0.0,
+    "prediction_file": "05_test_predictions.csv",
+    "n": 205,
+    "events": 30,
+    "brier_reference": {
+      "g_60_minus": 0.717303,
+      "km_null_survival": 0.829666,
+      "km_null_brier": 0.1413
+    },
+    "missing_modality_masking": [
+      {"Scenario": "RNA missing", "C-index": 0.5676, "CI spans zero": true},
+      {"Scenario": "CNA missing", "C-index": 0.5672, "CI spans zero": true},
+      {"Scenario": "Both missing", "C-index": 0.5784, "CI spans zero": true}
+    ],
+    "explainability": "15-feature clinical Cox coefficients are legacy audit only. No SHAP values are computed or inferred."
+  }
+}
